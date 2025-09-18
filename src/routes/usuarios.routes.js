@@ -1,0 +1,27 @@
+import { Router } from "express";
+import {obtenerUsuarios,crearUsuario,actualizarUsuario,eliminarUsuario,obtenerUsuario} from "../controllers/usuarios.controllers.js";
+import { validarUsuario } from "../helpers/validarUsuario.js";
+import { validationResult } from "express-validator";
+
+const router = Router();
+
+router.get("/", obtenerUsuarios);
+router.get("/:id", obtenerUsuario);
+router.post("/", validarUsuario, (req, res, next) => {
+	const errors = validationResult(req);
+	if (!errors.isEmpty()) {
+		return res.status(400).json({ errores: errors.array() });
+	}
+	crearUsuario(req, res, next);
+});
+
+router.put("/:id", validarUsuario, (req, res, next) => {
+	const errors = validationResult(req);
+	if (!errors.isEmpty()) {
+		return res.status(400).json({ errores: errors.array() });
+	}
+	actualizarUsuario(req, res, next);
+});
+router.delete("/:id", eliminarUsuario);
+
+export default router;
